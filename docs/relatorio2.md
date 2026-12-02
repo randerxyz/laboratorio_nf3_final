@@ -1,6 +1,6 @@
 # Relatório NF3 — Loja Cerrado
 
-> **Sobre o desenvolvimento:** fiz o projeto e os testes no VS Code. Depois, enviei a versão final para o GitHub em um único commit.
+> **observação sobre o desenvolvimento:** o projeto foi desenvolvido e organizado pelo vs code. durante o processo, realizei as alterações e os testes diretamente no ambiente de desenvolvimento, deixando o envio ao github para a etapa final. por isso, o repositório possui apenas um commit, que reúne a versão final do trabalho.
 
 **Equipe:** Lucas Rander  
 **Contribuições:** Responsável pelo desenvolvimento e execução de todas as etapas do trabalho.  
