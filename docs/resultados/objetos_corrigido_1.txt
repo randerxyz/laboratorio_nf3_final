@@ -1,0 +1,4 @@
+Classe: ClientePJ
+Identidade persistente: 0000000000000001
+Referencia compartilhada: True
+Abort restaurou nome: True

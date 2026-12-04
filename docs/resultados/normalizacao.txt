@@ -1,0 +1,128 @@
+passo
+=== 1FN: antes (listas dentro de campos)
+pid	cid	nome	cidade	produtos	quantidades
+101	1	Ana	Catalao	10,20	1,2
+passo
+--- busca pelo produto 2 (nao existe) usando LIKE: devolve o pedido por engano
+pid
+101
+passo
+=== 1FN: depois (uma linha por item, valores atomicos)
+pid	cid	nome	cidade	rid	qtd
+101	1	Ana	Catalao	10	1
+101	1	Ana	Catalao	20	2
+passo
+--- busca pelo produto 2: nenhuma linha
+passo
+--- busca pelo produto 20: correta
+pid	qtd
+101	2
+passo
+--- ainda ha redundancia (pid -> cid,nome,cidade depende so de parte da chave): vai para 2FN/3FN
+pid	cid	nome	cidade	linhas_repetidas
+101	1	Ana	Catalao	2
+passo
+=== 2FN: ALUNO, CURSO e MATRICULA
+passo
+--- juncao sem perda: reconstroi a relacao MATRICULA original (4 linhas)
+matricula_aluno	nome_aluno	codigo_curso	nome_curso	situacao
+2024001	Marina	BD	Banco de Dados	APROVADO
+2024001	Marina	RED	Redes	CURSANDO
+2024002	Paulo	BD	Banco de Dados	CURSANDO
+2024002	Paulo	RED	Redes	REPROVADO
+passo
+--- manutencao: um unico UPDATE muda o nome do curso para todos os alunos
+matricula_aluno	codigo_curso	nome_curso
+2024001	BD	Banco de Dados Relacional
+2024002	BD	Banco de Dados Relacional
+passo
+=== 3FN: antes (PEDIDO_REDUNDANTE) e anomalias
+passo
+--- anomalia de atualizacao: mudar a cidade em UMA linha deixa o cliente 1 com duas cidades
+cid	cidades_distintas
+1	2
+passo
+--- anomalia de exclusao: apagar o unico pedido do cliente 2 apaga o proprio cliente
+linhas_do_cliente_2
+0
+passo
+--- anomalia de insercao: nao ha como cadastrar um cliente sem pedido (pid e a chave)
+passo
+=== 3FN: depois (CLIENTE separado de PEDIDO)
+passo
+--- insercao: cliente 6 cadastrado sem pedido (agora e possivel)
+cid	nome	cidade
+6	Fabio	Anapolis
+passo
+--- reconstrucao por juncao (3 linhas)
+pid	cid	nome	cidade	status
+101	1	Ana	Catalao	CONCLUIDO
+102	1	Ana	Catalao	PENDENTE
+103	2	Bruno	Paracatu	CONCLUIDO
+passo
+--- exclusao: apagar o pedido 103 preserva o cliente 2
+cid	nome	cidade
+2	Bruno	Paracatu
+passo
+--- atualizacao: a cidade fica em um unico lugar
+pid	nome	cidade
+101	Ana	Goiania
+102	Ana	Goiania
+passo
+=== BCNF: ALOCACAO(aluno,disciplina,professor) antes da decomposicao
+aluno	disciplina	professor
+Ana	BD	Marcos
+Ana	Redes	Joao
+Bia	BD	Marcos
+passo
+--- redundancia: professor -> disciplina aparece repetido (Marcos -> BD em duas linhas)
+professor	disciplina	vezes
+Joao	Redes	1
+Marcos	BD	2
+passo
+--- na tabela original, a regra (aluno,disciplina) -> professor e protegida pela chave UNIQUE
+Level	Code	Message
+Warning	1062	Duplicate entry 'Ana-BD' for key 'EX_ALOCACAO.uq_exaloc_aluno_disc'
+linhas_apos_tentativa
+3
+passo
+=== BCNF: decomposicao PROFESSOR_DISCIPLINA + ALUNO_PROFESSOR
+passo
+--- reconstrucao por juncao (3 linhas)
+aluno	disciplina	professor
+Ana	BD	Marcos
+Ana	Redes	Joao
+Bia	BD	Marcos
+passo
+--- decomposicao sem perda: linhas da reconstrucao que nao existem no original (esperado 0) e vice-versa (esperado 0)
+so_na_reconstrucao
+0
+so_no_original
+0
+passo
+=== BCNF: contraexemplo, (aluno,disciplina) -> professor NAO e preservada pelas chaves locais
+passo
+--- o INSERT acima foi aceito sem erro; Ana (que ja tinha Marcos em BD) agora tem Lia em BD tambem
+aluno	disciplina	professor
+Ana	BD	Lia
+Ana	BD	Marcos
+Ana	Redes	Joao
+Bia	BD	Marcos
+passo
+--- validacao adicional necessaria: aluno+disciplina com mais de um professor
+aluno	disciplina	professores
+Ana	BD	2
+passo
+=== PF/PJ: FKs nao garantem totalidade nem disjuncao (demonstracao em transacao, desfeita)
+passo
+--- disjuncao violada: o cliente 5 (Eva) ja era PJ e agora tambem e PF
+cid	nome	e_pf	e_pj
+5	Eva	1	1
+passo
+--- totalidade violada: cliente 6 existe sem ser PF nem PJ
+cid	nome	e_pf	e_pj
+6	Fabio	0	0
+passo
+--- apos ROLLBACK: dados originais restaurados (5 clientes, 4 PF, 1 PJ)
+clientes	pf	pj
+5	4	1

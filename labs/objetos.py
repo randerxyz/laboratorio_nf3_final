@@ -10,7 +10,7 @@ banco=DB(armazenamento)
 con=banco.open()
 try:
     raiz=con.root()
-    if 'cliente' not in raiz:
+    if not hasattr(raiz,'cliente'):
         raiz.cliente=ClientePJ(5,'Eva','Contato ficticio')
         raiz.pedido_a=Pedido(901,raiz.cliente)
         raiz.pedido_b=Pedido(902,raiz.cliente)
