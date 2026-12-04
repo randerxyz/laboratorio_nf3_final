@@ -1,0 +1,29 @@
+pid	cid	total	posicao
+104	3	1130.00	1
+103	2	980.00	2
+101	1	310.00	3
+cid	nome	total_concluido
+1	Ana	310.00
+2	Bruno	980.00
+3	Carla	1130.00
+4	Diego	0.00
+5	Eva	0.00
+pid	situacao
+101	Receita elegivel
+102	Aguardar
+103	Receita elegivel
+104	Receita elegivel
+105	Excluir
+cidade
+Catalao
+Paracatu
+Goiania
+cidade
+Catalao
+Paracatu
+Catalao
+Catalao
+Goiania
+Catalao
+resultado
+NULL

@@ -1,0 +1,10 @@
+rid	descricao	categoria
+10	Teclado	Informatica
+20	Mouse	Informatica
+30	Cadeira	Moveis
+40	Monitor	Informatica
+50	Mesa	Moveis
+pid	cid	total
+101	1	310.00
+103	2	980.00
+104	3	1130.00

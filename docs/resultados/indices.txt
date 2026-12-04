@@ -1,0 +1,14 @@
+Table	Op	Msg_type	Msg_text
+nf3_lab.PEDIDO_MASSA	analyze	status	OK
+EXPLAIN
+-> Sort: PEDIDO_MASSA.criado_em, PEDIDO_MASSA.id  (cost=12858 rows=118239) (actual time=23.3..23.3 rows=33 loops=1)\n    -> Filter: ((PEDIDO_MASSA.cid = 42) and (PEDIDO_MASSA.`status` = 'CONCLUIDO'))  (cost=12858 rows=118239) (actual time=0.416..23.1 rows=33 loops=1)\n        -> Table scan on PEDIDO_MASSA  (cost=12858 rows=118239) (actual time=0.303..18.3 rows=100000 loops=1)\n
+Table	Op	Msg_type	Msg_text
+nf3_lab.PEDIDO_MASSA	analyze	status	OK
+EXPLAIN
+-> Covering index lookup on PEDIDO_MASSA using ix_cliente_status_data (cid=42, status='CONCLUIDO')  (cost=4.55 rows=33) (actual time=0.0187..0.0235 rows=33 loops=1)\n
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+PEDIDO_MASSA	0	PRIMARY	1	id	A	81334	NULL	NULL		BTREE			YES	NULL
+PEDIDO_MASSA	1	ix_cliente_status_data	1	cid	A	968	NULL	NULL		BTREE			YES	NULL
+PEDIDO_MASSA	1	ix_cliente_status_data	2	status	A	1992	NULL	NULL		BTREE			YES	NULL
+PEDIDO_MASSA	1	ix_cliente_status_data	3	criado_em	A	2984	NULL	NULL		BTREE			YES	NULL
+PEDIDO_MASSA	1	ix_cliente_status_data	4	id	A	81334	NULL	NULL		BTREE			YES	NULL

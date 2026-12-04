@@ -1,0 +1,8 @@
+backups/loja_20261203T192617Z.sql: OK
+clientes
+5
+itens
+9
+total
+4220.00
+Base restaurada: loja_restore_20261203192618_22700; tempo SQL: 1s

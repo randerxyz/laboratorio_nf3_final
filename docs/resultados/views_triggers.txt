@@ -1,0 +1,6 @@
+id	rid	antes	depois	conta	instante
+1	10	10	11	root@localhost	2026-12-03 19:25:56.774823
+pid	cid	total
+101	1	310.00
+103	2	980.00
+104	3	1130.00

@@ -1,0 +1,4 @@
+Primario: {'cid': 1, 'nome': 'Ana', 'cidade': 'Cidade corrigida'}
+Replica antes da propagacao: {'cid': 1, 'nome': 'Ana', 'cidade': 'Catalao'}
+Pressione ENTER para propagar a escrita para a replica...Replica depois: {'cid': 1, 'nome': 'Ana', 'cidade': 'Cidade corrigida'}
+Global ordenado: [{'cid': 1, 'nome': 'Ana', 'cidade': 'Cidade corrigida'}, {'cid': 2, 'nome': 'Bruno', 'cidade': 'Paracatu'}, {'cid': 3, 'nome': 'Carla', 'cidade': 'Catalao'}, {'cid': 4, 'nome': 'Diego', 'cidade': 'Goiania'}, {'cid': 5, 'nome': 'Eva', 'cidade': 'Catalao'}]

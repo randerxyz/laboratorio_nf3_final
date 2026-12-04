@@ -1,0 +1,2 @@
+{'pid': 101, 'cid': 1, 'nome': 'Ana', 'cidade': 'Paracatu', 'rid': 10}
+{'pid': 101, 'cid': 1, 'nome': 'Ana', 'cidade': 'Catalao', 'rid': 20}

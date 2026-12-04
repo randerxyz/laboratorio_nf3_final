@@ -1,0 +1,56 @@
+cid	nome	cidade
+1	Ana	Catalao
+3	Carla	Catalao
+5	Eva	Catalao
+rid	descricao
+10	Teclado
+20	Mouse
+40	Monitor
+30	Cadeira
+50	Mesa
+pid	rid	qtd	preco
+101	10	1	150.00
+101	20	2	80.00
+103	20	1	80.00
+104	10	1	150.00
+104	20	1	80.00
+cid	nome
+1	Ana
+cid	nome	cidade
+1	Ana	Catalao
+3	Carla	Catalao
+cid	nome	pid	status
+1	Ana	101	CONCLUIDO
+1	Ana	102	PENDENTE
+2	Bruno	103	CONCLUIDO
+3	Carla	104	CONCLUIDO
+4	Diego	105	CANCELADO
+cid	nome	pid
+1	Ana	101
+2	Bruno	103
+3	Carla	104
+4	Diego	NULL
+5	Eva	NULL
+cid	nome	pid
+1	Ana	101
+2	Bruno	103
+3	Carla	104
+4	Diego	NULL
+5	Eva	NULL
+cid	nome	pid
+1	Ana	101
+2	Bruno	103
+3	Carla	104
+pid	total
+104	1130.00
+103	980.00
+cid	nome
+5	Eva
+rid	descricao
+10	Teclado
+20	Mouse
+40	Monitor
+linhas_itens	pedidos	faturamento
+7	3	2420.00
+pedidos	faturamento	ticket_medio
+3	2420.00	806.67

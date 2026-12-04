@@ -1,0 +1,7 @@
+id	preco
+1	120.00
+2	200.00
+id	preco	descricao
+2	200.00	Sem descricao
+rid	descricao	preco	saldo
+40	Monitor	900.00	5

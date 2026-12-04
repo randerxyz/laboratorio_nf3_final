@@ -1,0 +1,50 @@
+VERSION()	@@version_comment	@@default_storage_engine	@@transaction_isolation	@@autocommit
+8.4.13	MySQL Community Server - GPL	InnoDB	REPEATABLE-READ	1
+Tables_in_loja_cerrado
+CLIENTE
+CLIENTE_PF
+CLIENTE_PJ
+ENDERECO_ENTREGA
+ITEM
+PEDIDO
+PRODUTO
+Table	Create Table
+ITEM	CREATE TABLE `ITEM` (\n  `pid` int NOT NULL,\n  `rid` int NOT NULL,\n  `qtd` int NOT NULL,\n  `preco` decimal(10,2) NOT NULL,\n  PRIMARY KEY (`pid`,`rid`),\n  KEY `fk_item_produto` (`rid`),\n  CONSTRAINT `fk_item_pedido` FOREIGN KEY (`pid`) REFERENCES `PEDIDO` (`pid`) ON DELETE RESTRICT ON UPDATE CASCADE,\n  CONSTRAINT `fk_item_produto` FOREIGN KEY (`rid`) REFERENCES `PRODUTO` (`rid`) ON DELETE RESTRICT ON UPDATE CASCADE,\n  CONSTRAINT `chk_item_preco` CHECK ((`preco` >= 0)),\n  CONSTRAINT `chk_item_qtd` CHECK ((`qtd` > 0))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+Table	Create Table
+ENDERECO_ENTREGA	CREATE TABLE `ENDERECO_ENTREGA` (\n  `cid` int NOT NULL,\n  `seq` int NOT NULL,\n  `logradouro` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,\n  PRIMARY KEY (`cid`,`seq`),\n  CONSTRAINT `fk_endereco_cliente` FOREIGN KEY (`cid`) REFERENCES `CLIENTE` (`cid`) ON DELETE RESTRICT ON UPDATE CASCADE,\n  CONSTRAINT `chk_endereco_seq` CHECK ((`seq` > 0))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+TABLE_NAME	ENGINE	TABLE_COLLATION
+CLIENTE	InnoDB	utf8mb4_unicode_ci
+CLIENTE_PF	InnoDB	utf8mb4_unicode_ci
+CLIENTE_PJ	InnoDB	utf8mb4_unicode_ci
+ENDERECO_ENTREGA	InnoDB	utf8mb4_unicode_ci
+ITEM	InnoDB	utf8mb4_unicode_ci
+PEDIDO	InnoDB	utf8mb4_unicode_ci
+PRODUTO	InnoDB	utf8mb4_unicode_ci
+TABLE_NAME	CONSTRAINT_NAME	CONSTRAINT_TYPE
+CLIENTE	PRIMARY	PRIMARY KEY
+CLIENTE_PF	fk_pf_cliente	FOREIGN KEY
+CLIENTE_PF	PRIMARY	PRIMARY KEY
+CLIENTE_PF	uq_cliente_pf_cpf	UNIQUE
+CLIENTE_PJ	fk_pj_cliente	FOREIGN KEY
+CLIENTE_PJ	PRIMARY	PRIMARY KEY
+CLIENTE_PJ	uq_cliente_pj_cnpj	UNIQUE
+ENDERECO_ENTREGA	chk_endereco_seq	CHECK
+ENDERECO_ENTREGA	fk_endereco_cliente	FOREIGN KEY
+ENDERECO_ENTREGA	PRIMARY	PRIMARY KEY
+ITEM	chk_item_preco	CHECK
+ITEM	chk_item_qtd	CHECK
+ITEM	fk_item_pedido	FOREIGN KEY
+ITEM	fk_item_produto	FOREIGN KEY
+ITEM	PRIMARY	PRIMARY KEY
+PEDIDO	chk_pedido_status	CHECK
+PEDIDO	fk_pedido_cliente	FOREIGN KEY
+PEDIDO	PRIMARY	PRIMARY KEY
+PRODUTO	PRIMARY	PRIMARY KEY
+tabela	n
+CLIENTE	5
+PEDIDO	5
+PRODUTO	5
+ITEM	9
+CLIENTE_PF	4
+CLIENTE_PJ	1
+ENDERECO_ENTREGA	3

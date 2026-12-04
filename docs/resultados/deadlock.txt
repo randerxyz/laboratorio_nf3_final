@@ -1,0 +1,63 @@
+LATEST DETECTED DEADLOCK
+------------------------
+2026-12-04 00:06:49 127447396877888
+*** (1) TRANSACTION:
+TRANSACTION 2392, ACTIVE 14 sec starting index read
+mysql tables in use 2, locked 2
+LOCK WAIT 4 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 2
+MySQL thread id 286, OS thread handle 127447256229440, query id 1464 localhost root updating
+UPDATE ESTOQUE SET saldo=saldo+1 WHERE rid=20
+
+*** (1) HOLDS THE LOCK(S):
+RECORD LOCKS space id 9 page no 4 n bits 80 index PRIMARY of table `nf3_lab`.`ESTOQUE` trx id 2392 lock_mode X locks rec but not gap
+Record lock, heap no 2 PHYSICAL RECORD: n_fields 6; compact format; info bits 0
+ 0: len 4; hex 8000000a; asc     ;;
+ 1: len 6; hex 000000000958; asc      X;;
+ 2: len 7; hex 020000013f0151; asc     ? Q;;
+ 3: len 7; hex 5465636c61646f; asc Teclado;;
+ 4: len 5; hex 8000009600; asc      ;;
+ 5: len 4; hex 8000000b; asc     ;;
+
+
+*** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 9 page no 4 n bits 80 index PRIMARY of table `nf3_lab`.`ESTOQUE` trx id 2392 lock_mode X locks rec but not gap waiting
+Record lock, heap no 3 PHYSICAL RECORD: n_fields 6; compact format; info bits 0
+ 0: len 4; hex 80000014; asc     ;;
+ 1: len 6; hex 000000000959; asc      Y;;
+ 2: len 7; hex 01000001370151; asc     7 Q;;
+ 3: len 5; hex 4d6f757365; asc Mouse;;
+ 4: len 5; hex 8000005000; asc    P ;;
+ 5: len 4; hex 8000000b; asc     ;;
+
+
+*** (2) TRANSACTION:
+TRANSACTION 2393, ACTIVE 10 sec starting index read
+mysql tables in use 2, locked 2
+LOCK WAIT 4 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 2
+MySQL thread id 288, OS thread handle 127447255172672, query id 1473 localhost root updating
+UPDATE ESTOQUE SET saldo=saldo+1 WHERE rid=10
+
+*** (2) HOLDS THE LOCK(S):
+RECORD LOCKS space id 9 page no 4 n bits 80 index PRIMARY of table `nf3_lab`.`ESTOQUE` trx id 2393 lock_mode X locks rec but not gap
+Record lock, heap no 3 PHYSICAL RECORD: n_fields 6; compact format; info bits 0
+ 0: len 4; hex 80000014; asc     ;;
+ 1: len 6; hex 000000000959; asc      Y;;
+ 2: len 7; hex 01000001370151; asc     7 Q;;
+ 3: len 5; hex 4d6f757365; asc Mouse;;
+ 4: len 5; hex 8000005000; asc    P ;;
+ 5: len 4; hex 8000000b; asc     ;;
+
+
+*** (2) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 9 page no 4 n bits 80 index PRIMARY of table `nf3_lab`.`ESTOQUE` trx id 2393 lock_mode X locks rec but not gap waiting
+Record lock, heap no 2 PHYSICAL RECORD: n_fields 6; compact format; info bits 0
+ 0: len 4; hex 8000000a; asc     ;;
+ 1: len 6; hex 000000000958; asc      X;;
+ 2: len 7; hex 020000013f0151; asc     ? Q;;
+ 3: len 7; hex 5465636c61646f; asc Teclado;;
+ 4: len 5; hex 8000009600; asc      ;;
+ 5: len 4; hex 8000000b; asc     ;;
+
+*** WE ROLL BACK TRANSACTION (2)
+------------
+TRANSACTIONS
