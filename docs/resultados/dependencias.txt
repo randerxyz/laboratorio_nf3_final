@@ -1,0 +1,14 @@
+BTrees==6.5
+cffi==2.1.1
+cryptography==51.0.0
+persistent==6.9
+pycparser==3.12
+PyMySQL==1.1.1
+transaction==5.1
+zc.lockfile==4.1
+ZConfig==4.3
+ZODB==6.4
+zodbpickle==4.6
+zope.deferredimport==6.1.1
+zope.interface==8.7
+zope.proxy==7.4

@@ -1,6 +1,3 @@
-Traceback (most recent call last):
-  File "/workspaces/laboratorio_nf3_final/scripts/sql_python.py", line 2, in <module>
-    from conexao import conectar
-  File "/workspaces/laboratorio_nf3_final/scripts/conexao.py", line 2, in <module>
-    import pymysql
-ModuleNotFoundError: No module named 'pymysql'
+{'cid': 1, 'nome': 'Ana', 'cidade': 'Catalao'}
+{'cid': 3, 'nome': 'Carla', 'cidade': 'Catalao'}
+{'cid': 5, 'nome': 'Eva', 'cidade': 'Catalao'}

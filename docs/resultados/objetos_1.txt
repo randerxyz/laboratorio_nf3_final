@@ -1,4 +1,4 @@
-Traceback (most recent call last):
-  File "/workspaces/laboratorio_nf3_final/labs/objetos.py", line 2, in <module>
-    import transaction
-ModuleNotFoundError: No module named 'transaction'
+Classe: ClientePJ
+Identidade persistente: 0000000000000001
+Referencia compartilhada: True
+Abort restaurou nome: True
